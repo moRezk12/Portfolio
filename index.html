@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>محمد رزق محمد | مطور واجهات أمامية (Angular)</title>
+    <meta
+      name="description"
+      content="معرض أعمال محمد رزق محمد - مطور واجهات أمامية متخصص في Angular و TypeScript و RxJS و Tailwind CSS وبناء تطبيقات الويب ثنائية اللغة."
+    />
+
+    <!-- Prevent Theme & Language Flash -->
+    <script>
+      (function () {
+        var savedTheme = localStorage.getItem('portfolio_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+
+        var savedLang = localStorage.getItem('portfolio_lang') || 'ar';
+        document.documentElement.setAttribute('lang', savedLang);
+        document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+      })();
+    </script>
+
+    <!-- Google Fonts: Cairo (AR), Plus Jakarta Sans & Space Grotesk (EN), JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Fixed Header / Navbar (directly below Top Scroll Progress Bar) -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#home" class="brand" aria-label="Home">
+          <div class="brand-mark">
+            <span>MR</span>
+          </div>
+          <div class="brand-info">
+            <span class="brand-name" data-i18n="brand.name">محمد رزق محمد</span>
+            <span class="brand-role" data-i18n="brand.role">Front-end Developer (Angular)</span>
+          </div>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link active" data-i18n="nav.home">الرئيسية</a></li>
+            <li><a href="#journey" class="nav-link" data-i18n="nav.journey">الخبرات والتعلم</a></li>
+            <li><a href="#skills" class="nav-link" data-i18n="nav.skills">المهارات</a></li>
+            <li><a href="#projects" class="nav-link" data-i18n="nav.projects">المشاريع</a></li>
+            <li><a href="#contact" class="nav-link" data-i18n="nav.contact">تواصل معي</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-controls">
+          <!-- Language Toggle -->
+          <button
+            type="button"
+            class="control-btn lang-btn"
+            id="langToggle"
+            aria-label="Switch Language"
+            title="Switch Language"
+          >
+            <i class="fa-solid fa-globe"></i>
+            <span id="langLabel">EN</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button
+            type="button"
+            class="control-btn theme-btn"
+            id="themeToggle"
+            aria-label="Toggle Dark and Light Mode"
+            title="Toggle Theme"
+          >
+            <i class="fa-solid fa-sun icon-sun"></i>
+            <i class="fa-solid fa-moon icon-moon"></i>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            type="button"
+            class="control-btn mobile-toggle"
+            id="mobileMenuToggle"
+            aria-label="Open Navigation Menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="#journey" class="mobile-nav-link" data-i18n="nav.journey">الخبرات والتعلم</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-i18n="nav.skills">المهارات</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-i18n="nav.projects">المشاريع</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">تواصل معي</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Ambient Background Effects -->
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <main>
+      <!-- ================= HERO SECTION ================= -->
+      <section class="hero section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="status-pill reveal" data-delay="0">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero.status">مطور Angular • خبرة عامين في بناء تطبيقات الويب</span>
+            </div>
+
+            <p class="hero-greeting reveal" data-delay="80" data-i18n="hero.greeting">
+              أهلاً بك، أنا
+            </p>
+
+            <h1 class="hero-title reveal" data-delay="140">
+              <span class="gradient-text" data-i18n="hero.name">محمد رزق محمد</span>
+            </h1>
+
+            <div class="hero-typing-wrap reveal" data-delay="200">
+              <span class="typing-prefix" data-i18n="hero.rolePrefix">أتخصص في تطوير الويب كـ</span>
+              <span class="typing-text" id="typingText"></span>
+              <span class="typing-cursor" aria-hidden="true">|</span>
+            </div>
+
+            <p class="hero-bio reveal" data-delay="260" data-i18n="hero.bio">
+              مطور واجهات أمامية متخصص في Angular بخبرة سنتين في بناء تطبيقات متجاوبة لمنصات الخدمات الرياضية، أنظمة إدارة المستندات القضائية، تقييم المواقع، والتجارة الإلكترونية، مع دعم كامل للواجهات ثنائية اللغة (RTL/LTR) والوضع الداكن.
+            </p>
+
+            <div class="hero-actions reveal" data-delay="320">
+              <a href="#projects" class="btn btn-primary magnetic">
+                <span data-i18n="hero.ctaProjects">استعرض مشاريعي</span>
+                <i class="fa-solid fa-arrow-left rtl-flip"></i>
+              </a>
+              <a href="#contact" class="btn btn-outline magnetic">
+                <i class="fa-regular fa-paper-plane"></i>
+                <span data-i18n="hero.ctaContact">تواصل معي</span>
+              </a>
+            </div>
+
+            <div class="hero-socials reveal" data-delay="380">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:mohamedrazk54@gmail.com" class="social-pill" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+                <span>mohamedrazk54@gmail.com</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Angular Code & Stats Card -->
+          <div class="hero-visual reveal" data-delay="220">
+            <div class="code-card tilt-card">
+              <div class="code-card-top">
+                <div class="window-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="file-name">mohamed.component.ts</span>
+                <span class="badge-live">ANGULAR</span>
+              </div>
+
+              <pre class="code-body" dir="ltr"><code><span class="tk-kw">@Component</span>({ <span class="tk-prop">selector</span>: <span class="tk-str">'app-portfolio'</span> })
+<span class="tk-kw">export class</span> <span class="tk-var">MohamedRezkComponent</span> {
+  <span class="tk-prop">role</span> = <span class="tk-str">'Front-end Developer (Angular)'</span>;
+  <span class="tk-prop">stack</span> = [<span class="tk-str">'Angular'</span>, <span class="tk-str">'TypeScript'</span>, <span class="tk-str">'RxJS'</span>, <span class="tk-str">'Tailwind'</span>];
+  <span class="tk-prop">state</span> = [<span class="tk-str">'NgRx'</span>, <span class="tk-str">'NGXS'</span>];
+  <span class="tk-prop">bilingualRtlLtr</span> = <span class="tk-bool">true</span>;
+}</code></pre>
+
+              <div class="hero-stats-grid">
+                <div class="stat-box">
+                  <span class="stat-value" data-count="2">0</span><span class="stat-plus">+</span>
+                  <span class="stat-label" data-i18n="stats.years">سنوات خبرة</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-value" data-count="8">0</span><span class="stat-plus">+</span>
+                  <span class="stat-label" data-i18n="stats.projects">مشاريع ومنصات</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-value" data-count="15">0</span><span class="stat-plus">+</span>
+                  <span class="stat-label" data-i18n="stats.tech">تقنية وأداة</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Badges -->
+            <div class="float-badge float-badge-1" aria-hidden="true">
+              <i class="fa-brands fa-angular"></i>
+              <span>Angular & RxJS</span>
+            </div>
+            <div class="float-badge float-badge-2" aria-hidden="true">
+              <i class="fa-solid fa-language"></i>
+              <span data-i18n="hero.floatingMotion">RTL / LTR & i18n</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPERIENCE, EDUCATION & LEARNING JOURNEY ================= -->
+      <section class="journey section" id="journey">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag">
+              <i class="fa-solid fa-briefcase"></i>
+              <span data-i18n="journey.tag">المسيرة العملية والتعليمية</span>
+            </span>
+            <h2 class="section-title" data-i18n="journey.title">خبراتي ورحلة التعلم</h2>
+            <p class="section-subtitle" data-i18n="journey.subtitle">
+              خط زمني يوثق خبراتي العملية في بناء أنظمة حقيقية في مصر والإمارات والسعودية، بالإضافة إلى التعليم والتدريب والعمل التطوعي.
+            </p>
+          </div>
+
+          <!-- Timeline populated via JS -->
+          <div class="timeline" id="timelineContainer"></div>
+
+          <!-- Education & Training Highlights -->
+          <div class="edu-grid reveal" id="eduGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS & TECH STACK ================= -->
+      <section class="skills section" id="skills">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag">
+              <i class="fa-solid fa-layer-group"></i>
+              <span data-i18n="skills.tag">الترسانة التقنية</span>
+            </span>
+            <h2 class="section-title" data-i18n="skills.title">المهارات والتقنيات</h2>
+            <p class="section-subtitle" data-i18n="skills.subtitle">
+              التقنيات ولغات البرمجة وأدوات إدارة الحالة وتصميم الواجهات التي أستخدمها يومياً في المشاريع الإنتاجية.
+            </p>
+          </div>
+
+          <div class="filter-tabs reveal" id="skillTabs" role="tablist" aria-label="Skill Categories">
+            <button type="button" class="filter-btn active" data-skill-filter="all" data-i18n="skills.filterAll">الكل</button>
+            <button type="button" class="filter-btn" data-skill-filter="frameworks" data-i18n="skills.filterFrameworks">Angular والواجهات</button>
+            <button type="button" class="filter-btn" data-skill-filter="core" data-i18n="skills.filterCore">اللغات والأساسيات</button>
+            <button type="button" class="filter-btn" data-skill-filter="state_tools" data-i18n="skills.filterTools">إدارة الحالة والأدوات</button>
+          </div>
+
+          <div class="skills-grid" id="skillsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS SHOWCASE ================= -->
+      <section class="projects section" id="projects">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag">
+              <i class="fa-solid fa-code-branch"></i>
+              <span data-i18n="projects.tag">أعمالي ومنصاتي</span>
+            </span>
+            <h2 class="section-title" data-i18n="projects.title">المشاريع والمنصات التي طورتها</h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">
+              مجموعة من المنصات الإنتاجية للشركات والمشاريع الشخصية التي تعكس خبرتي في Angular وتجربة المستخدم. اضغط على أي مشروع للتفاصيل.
+            </p>
+          </div>
+
+          <div class="filter-tabs reveal" id="projectTabs" role="tablist" aria-label="Project Categories">
+            <button type="button" class="filter-btn active" data-project-filter="all" data-i18n="projects.filterAll">جميع المشاريع</button>
+            <button type="button" class="filter-btn" data-project-filter="work" data-i18n="projects.filterWork">منصات العمل</button>
+            <button type="button" class="filter-btn" data-project-filter="personal" data-i18n="projects.filterPersonal">مشاريع شخصية</button>
+          </div>
+
+          <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT SECTION ================= -->
+      <section class="contact section" id="contact">
+        <div class="container">
+          <div class="contact-wrapper reveal">
+            <div class="contact-info">
+              <span class="section-tag">
+                <i class="fa-solid fa-bolt"></i>
+                <span data-i18n="contact.tag">لنعمل معاً</span>
+              </span>
+              <h2 class="contact-title" data-i18n="contact.title">هل تبحث عن مطور Angular لمشروعك القادم؟</h2>
+              <p class="contact-desc" data-i18n="contact.desc">
+                يسعدني دائماً التواصل ومناقشة فرص العمل، المشاريع الحرة، أو بناء واجهات ويب احترافية وسريعة. يمكنك التواصل معي مباشرة عبر الهاتف أو البريد أو النموذج.
+              </p>
+
+              <div class="contact-cards">
+                <div class="contact-card">
+                  <div class="cc-icon"><i class="fa-solid fa-envelope"></i></div>
+                  <div class="cc-body">
+                    <span class="cc-label" data-i18n="contact.emailLabel">البريد الإلكتروني</span>
+                    <div class="cc-value-row">
+                      <a href="mailto:mohamedrazk54@gmail.com" class="cc-value" id="emailText">mohamedrazk54@gmail.com</a>
+                      <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy Email">
+                        <i class="fa-regular fa-copy"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-card">
+                  <div class="cc-icon"><i class="fa-solid fa-phone"></i></div>
+                  <div class="cc-body">
+                    <span class="cc-label" data-i18n="contact.phoneLabel">رقم الهاتف / واتساب</span>
+                    <a href="tel:+201012344792" class="cc-value" dir="ltr">+201012344792</a>
+                  </div>
+                </div>
+
+                <div class="contact-card">
+                  <div class="cc-icon"><i class="fa-solid fa-location-dot"></i></div>
+                  <div class="cc-body">
+                    <span class="cc-label" data-i18n="contact.locationLabel">الموقع</span>
+                    <span class="cc-value" data-i18n="contact.locationValue">بنها، القليوبية، مصر</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-socials">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://wa.me/201012344792" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="mailto:mohamedrazk54@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="senderName" data-i18n="contact.formName">الاسم الكامل</label>
+                <input
+                  type="text"
+                  id="senderName"
+                  name="name"
+                  required
+                  data-i18n-placeholder="contact.formNamePh"
+                  placeholder="اكتب اسمك هنا..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="senderEmail" data-i18n="contact.formEmail">البريد الإلكتروني</label>
+                <input
+                  type="email"
+                  id="senderEmail"
+                  name="email"
+                  required
+                  data-i18n-placeholder="contact.formEmailPh"
+                  placeholder="name@example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="senderMessage" data-i18n="contact.formMessage">تفاصيل الرسالة</label>
+                <textarea
+                  id="senderMessage"
+                  name="message"
+                  rows="4"
+                  required
+                  data-i18n-placeholder="contact.formMessagePh"
+                  placeholder="أخبرني عن مشروعك أو كيف يمكنني مساعدتك..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full magnetic">
+                <span data-i18n="contact.formSubmit">إرسال الرسالة</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark small">MR</span>
+          <span data-i18n="footer.madeWith">صُنع بشغف واهتمام بالتفاصيل</span>
+        </div>
+        <p class="footer-copy">
+          &copy; <span id="currentYear"></span> <span data-i18n="brand.name">محمد رزق محمد</span> — <span data-i18n="footer.rights">جميع الحقوق محفوظة</span>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Fixed Always-Visible Back To Top Button -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Project Details Modal -->
+    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-content" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+  </body>
+</html>
