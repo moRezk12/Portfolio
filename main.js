@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Portfolio Interactive Engine — Mohamed Rezk Mohamed (Angular Front-end)
+   Portfolio Interactive Engine — Mohamed Rezk (Angular Front-end)
    Bilingual AR/EN (RTL/LTR), Dark/Light Mode, Motion & CV Showcase
    ========================================================================== */
 
@@ -20,6 +20,7 @@ const TRANSLATIONS = {
     'hero.bio':
       'مطور واجهات أمامية متخصص في Angular بخبرة سنتين في بناء تطبيقات متجاوبة لمنصات الخدمات الرياضية، أنظمة إدارة المستندات القضائية، تقييم المواقع، والتجارة الإلكترونية، مع دعم كامل للواجهات ثنائية اللغة (RTL/LTR) والوضع الداكن.',
     'hero.ctaProjects': 'استعرض مشاريعي',
+    'hero.ctaCv': 'تحميل السيرة الذاتية',
     'hero.ctaContact': 'تواصل معي',
     'hero.floatingMotion': 'RTL / LTR & i18n',
     'stats.years': 'سنوات خبرة',
@@ -47,6 +48,10 @@ const TRANSLATIONS = {
     'projects.viewDetails': 'تفاصيل المشروع',
     'projects.liveDemo': 'معاينة / رابط',
     'projects.sourceCode': 'GitHub',
+    'projects.watchVideo': 'شاهد الفيديو',
+    'projects.watchVideos': 'فيديوهات العرض',
+    'projects.capI18n': 'ترجمة AR/EN (RTL/LTR)',
+    'projects.capDark': 'الوضع الداكن (Dark Mode)',
     'projects.learnedTitle': 'الدور وما تم تنفيذه وتعلمه',
     'projects.featuresTitle': 'أبرز المهام والمميزات',
     'projects.techTitle': 'التقنيات المستخدمة',
@@ -74,8 +79,8 @@ const TRANSLATIONS = {
     'toast.themeLight': 'تم التبديل إلى الوضع الفاتح',
   },
   en: {
-    pageTitle: 'Mohamed Rezk Mohamed | Front-end Developer (Angular)',
-    'brand.name': 'Mohamed Rezk Mohamed',
+    pageTitle: 'Mohamed Rezk | Front-end Developer (Angular)',
+    'brand.name': 'Mohamed Rezk',
     'brand.role': 'Front-end Developer (Angular)',
     'nav.home': 'Home',
     'nav.journey': 'Experience & Learning',
@@ -84,11 +89,12 @@ const TRANSLATIONS = {
     'nav.contact': 'Contact',
     'hero.status': 'Angular Developer • 2 Years of Experience',
     'hero.greeting': "Hello, I'm",
-    'hero.name': 'Mohamed Rezk Mohamed',
+    'hero.name': 'Mohamed Rezk',
     'hero.rolePrefix': 'I build modern web apps as an',
     'hero.bio':
       'Angular front-end developer with 2 years of experience building responsive applications for sports services, judicial document workflows, site assessment platforms, and e-commerce using TypeScript, RxJS, REST APIs, and Tailwind CSS with bilingual RTL/LTR support.',
     'hero.ctaProjects': 'Explore Projects',
+    'hero.ctaCv': 'Download CV',
     'hero.ctaContact': 'Contact Me',
     'hero.floatingMotion': 'RTL / LTR & i18n',
     'stats.years': 'Years Experience',
@@ -116,6 +122,10 @@ const TRANSLATIONS = {
     'projects.viewDetails': 'View Details',
     'projects.liveDemo': 'Live / Link',
     'projects.sourceCode': 'GitHub',
+    'projects.watchVideo': 'Watch Video',
+    'projects.watchVideos': 'Watch Videos',
+    'projects.capI18n': 'Bilingual AR/EN (RTL/LTR)',
+    'projects.capDark': 'Dark & Light Mode',
     'projects.learnedTitle': 'Role, Architecture & Learnings',
     'projects.featuresTitle': 'Key Responsibilities & Features',
     'projects.techTitle': 'Tech Stack',
@@ -205,6 +215,7 @@ const PORTFOLIO_DATA = {
   education: [
     {
       icon: 'fa-solid fa-graduation-cap',
+      image: null,
       period: '2021 — 2025',
       title: {
         ar: 'بكالوريوس علوم الحاسب (تخرج 2025)',
@@ -217,6 +228,7 @@ const PORTFOLIO_DATA = {
     },
     {
       icon: 'fa-solid fa-chalkboard-user',
+      image: 'images/Front-EndInstructor.jpg',
       period: '2024 — 2025',
       title: {
         ar: 'مدرب Front-end (Front-end Instructor)',
@@ -229,6 +241,7 @@ const PORTFOLIO_DATA = {
     },
     {
       icon: 'fa-brands fa-angular',
+      image: 'images/certificate.png',
       period: 'Sep 2023 — Dec 2023',
       title: {
         ar: 'دبلومة تطوير الويب بـ Angular',
@@ -241,6 +254,7 @@ const PORTFOLIO_DATA = {
     },
     {
       icon: 'fa-solid fa-users-gear',
+      image: 'images/GDSC.jpg',
       period: 'Jul 2023 — Aug 2024',
       title: {
         ar: 'عضو في أندية مطوري جوجل للطلبة (GDSC)',
@@ -381,6 +395,7 @@ const PORTFOLIO_DATA = {
       id: 'tammat',
       category: 'work',
       gradient: 'linear-gradient(135deg, #6366f1 0%, #06b6d4 100%)',
+      image: 'images/tammat.png',
       icon: 'fa-solid fa-award',
       categoryLabel: { ar: 'منصة عمل • RTR', en: 'Work • RTR' },
       title: {
@@ -415,6 +430,7 @@ const PORTFOLIO_DATA = {
       id: 'sport-oasis',
       category: 'work',
       gradient: 'linear-gradient(135deg, #10b981 0%, #0d9488 100%)',
+      image: 'images/sportOasis.png',
       icon: 'fa-solid fa-dumbbell',
       categoryLabel: { ar: 'منصة عمل • الإمارات', en: 'Work • UAE (Exab)' },
       title: {
@@ -442,13 +458,21 @@ const PORTFOLIO_DATA = {
         ],
       },
       tech: ['Angular', 'Tailwind CSS', 'REST APIs', 'RTL/LTR'],
-      liveUrl: 'https://github.com',
-      repoUrl: 'https://github.com',
+      capabilities: ['i18n'],
+      liveUrl: null,
+      repoUrl: null,
+      videos: [
+        {
+          src: 'videos/sportOasis.mp4',
+          label: { ar: 'شاهد فيديو sportOasis', en: 'Watch sportOasis Demo' },
+        },
+      ],
     },
     {
       id: 'riyadh-judicial',
       category: 'work',
       gradient: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+      image: 'images/rrm.png',
       icon: 'fa-solid fa-scale-balanced',
       categoryLabel: { ar: 'منصة عمل • السعودية', en: 'Work • KSA (Exab)' },
       title: {
@@ -476,49 +500,259 @@ const PORTFOLIO_DATA = {
         ],
       },
       tech: ['Angular', 'TypeScript', 'RBAC', 'Document Workflows'],
-      liveUrl: 'https://github.com',
-      repoUrl: 'https://github.com',
+      liveUrl: null,
+      repoUrl: null,
+      videos: [
+        {
+          src: 'videos/RRM.mp4',
+          label: { ar: 'شاهد فيديو النظام', en: 'Watch System Demo' },
+        },
+      ],
     },
     {
-      id: 'ratecv-tlaqi',
+      id: 'teleseha-web',
       category: 'work',
-      gradient: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
-      icon: 'fa-solid fa-gauge-high',
-      categoryLabel: { ar: 'منصة عمل • السعودية', en: 'Work • KSA (Client Trip)' },
+      gradient: 'linear-gradient(135deg, #0ea5e9 0%, #10b981 100%)',
+      image: 'images/teleSehaWeb.png',
+      icon: 'fa-solid fa-video',
+      categoryLabel: { ar: 'منصة طبية • موقع ويب', en: 'Telemedicine • Website' },
       title: {
-        ar: 'منصتي RateCV و Tlaqi',
-        en: 'RateCV & Tlaqi Platforms',
+        ar: 'teleSeha Web — موقع الكشف الطبي عن بُعد',
+        en: 'teleSeha Web — Patient Telemedicine Portal',
       },
       shortDesc: {
-        ar: 'واجهات Angular متجاوبة لمنصتين مع الترجمة والوضع الداكن، وتحسين تدفقات RxJS وتقليل زمن التحميل.',
-        en: 'Responsive Angular & Tailwind CSS platforms featuring Arabic/English localization, dark mode, and RxJS API optimization.',
+        ar: 'موقع ويب طبي يتيح للمريض حجز موعد والكشف عند الدكتور عبر مكالمة فيديو (Video Call)، مع متابعة مسار الاستقبال لمعرفة تشخيصه الطبي.',
+        en: 'Patient-facing telemedicine website allowing patients to consult doctors via video calls and follow a reception flow to receive their medical diagnosis.',
       },
       learned: {
-        ar: 'استخدام RxJS لإدارة البيانات غير المتزامنة وتقليل تأخير التحميل عبر تحسين طلبات الـ API والعمل ضمن Agile Sprints.',
-        en: 'Optimized API requests to reduce loading delays, streamlined RateCV user flows, and managed async data with RxJS.',
+        ar: 'بناء بوابة المريض بـ Angular وتكامل مسار الحجز ومكالمات الفيديو وعرض نتائج الاستقبال والتشخيص بسلاسة.',
+        en: 'Built the patient web portal in Angular connecting booking workflows, video consultation sessions, and diagnosis results.',
       },
       features: {
         ar: [
-          'تعريب كامل (عربي/إنجليزي) ووضع داكن متكامل',
-          'تحسين تجربة المستخدم وتقليل زمن استجابة API في Tlaqi',
-          'إدارة التدفقات غير المتزامنة بـ RxJS وتحسينات CI/CD',
+          'الكشف الطبي عن بُعد عبر مكالمات الفيديو المباشرة (Video Call)',
+          'مسار استقبال واضح يتيح للمريض معرفة تشخيصه الطبي',
+          'واجهة متجاوبة وسهلة الاستخدام لحجز المواعيد ومتابعة الاستشارة',
         ],
         en: [
-          'Bilingual Arabic/English localization and dark mode',
-          'Improved RateCV UX flows and faster API loading on Tlaqi',
-          'RxJS async data orchestration & CI/CD sprint contributions',
+          'Remote doctor consultations via live video calls',
+          'Patient reception flow to view diagnosis and consultation outcomes',
+          'Responsive booking & consultation experience for patients',
         ],
       },
-      tech: ['Angular', 'RxJS', 'Tailwind CSS', 'i18n', 'Dark Mode'],
-      liveUrl: 'https://github.com',
-      repoUrl: 'https://github.com',
+      tech: ['Angular', 'TypeScript', 'RxJS', 'Video Call', 'RTL/LTR'],
+      capabilities: ['i18n'],
+      liveUrl: null,
+      repoUrl: null,
+      videos: [
+        {
+          src: 'videos/teleSeha Web.mp4',
+          label: { ar: 'شاهد فيديو موقع الويب', en: 'Watch Website Demo' },
+        },
+      ],
+    },
+    {
+      id: 'teleseha-dashboard',
+      category: 'work',
+      gradient: 'linear-gradient(135deg, #0284c7 0%, #6366f1 100%)',
+      image: 'images/teleSehaDashboard.png',
+      icon: 'fa-solid fa-hospital-user',
+      categoryLabel: { ar: 'منصة طبية • لوحة تحكم', en: 'Telemedicine • Dashboard' },
+      title: {
+        ar: 'teleSeha Dashboard — لوحة تحكم العيادات والاستقبال',
+        en: 'teleSeha Dashboard — Medical Operations Panel',
+      },
+      shortDesc: {
+        ar: 'لوحة تحكم شاملة للأطباء وطاقم الاستقبال لإدارة الكشوفات بالفيديو كول، متابعة مسار استقبال المرضى، وتسجيل التشخيص الطبي.',
+        en: 'Comprehensive medical dashboard for doctors and reception teams to manage video call consultations, patient reception workflows, and medical diagnoses.',
+      },
+      learned: {
+        ar: 'تصميم لوحة تحكم طبية متقدمة بـ Angular تدعم مسارات الاستقبال وإدارة الجلسات والتشخيصات بدقة عالية.',
+        en: 'Engineered a multi-role medical dashboard handling reception queues, doctor video appointments, and diagnosis records.',
+      },
+      features: {
+        ar: [
+          'إدارة جلسات الكشف الطبي عبر الفيديو كول للأطباء',
+          'متابعة مسار استقبال المرضى وتسجيل التشخيصات الطبية',
+          'جداول وإحصائيات تفاعلية لإدارة العيادة والمرضى',
+        ],
+        en: [
+          'Doctor console for managing remote video call consultations',
+          'Reception workflow management and medical diagnosis tracking',
+          'Interactive schedules, patient queues, and clinic analytics',
+        ],
+      },
+      tech: ['Angular', 'TypeScript', 'Dashboard UI', 'REST APIs'],
+      liveUrl: null,
+      repoUrl: null,
+      videos: [
+        {
+          src: 'videos/teleSeha Dashboard.mp4',
+          label: { ar: 'شاهد فيديو لوحة التحكم', en: 'Watch Dashboard Demo' },
+        },
+      ],
+    },
+    {
+      id: 'ratecv',
+      category: 'work',
+      gradient: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)',
+      image: 'images/ratecv.png',
+      icon: 'fa-solid fa-file-circle-check',
+      categoryLabel: { ar: 'منصة عمل • السعودية', en: 'Work • KSA (Client Trip)' },
+      title: {
+        ar: 'RateCV — منصة تحليل السيرة الذاتية والتدريب',
+        en: 'RateCV — CV Analysis & Training Platform',
+      },
+      shortDesc: {
+        ar: 'منصة لتحليل السيرة الذاتية (CV) تتيح للمستخدم رفع ملف الـ CV وإرساله للشركات المناسبة حسب خبرته، مع إمكانية حجز التدريبات.',
+        en: 'CV analysis platform where users upload their resumes to be matched and sent to companies by experience level, plus book training programs.',
+      },
+      learned: {
+        ar: 'تطوير واجهات Angular و Tailwind CSS بتعريب كامل والوضع الداكن، وتحسين مسار رفع وتحليل الـ CV وحجز التدريب.',
+        en: 'Developed responsive Angular & Tailwind CSS flows with AR/EN localization and dark mode, streamlining CV upload, company matching, and training bookings.',
+      },
+      features: {
+        ar: [
+          'رفع وتحليل السيرة الذاتية (CV) وتقييم نقاط القوة',
+          'إرسال الـ CV تلقائياً للشركات المناسبة لمستوى الخبرة',
+          'نظام متكامل لحجز الدورات والتدريبات مع دعم RTL/LTR و Dark Mode',
+        ],
+        en: [
+          'Resume upload and smart CV analysis & scoring',
+          'Automated matching and submission to companies by experience',
+          'Training & course booking workflows with RTL/LTR and dark mode',
+        ],
+      },
+      tech: ['Angular', 'Tailwind CSS', 'i18n', 'Dark Mode'],
+      capabilities: ['i18n', 'darkMode'],
+      liveUrl: null,
+      repoUrl: null,
+      videos: [
+        {
+          src: 'videos/rateCV.mp4',
+          label: { ar: 'شاهد فيديو RateCV', en: 'Watch RateCV Demo' },
+        },
+      ],
+    },
+    {
+      id: 'tlaqi',
+      category: 'work',
+      gradient: 'linear-gradient(135deg, #f59e0b 0%, #ec4899 100%)',
+      image: 'images/tlaqi.png',
+      icon: 'fa-solid fa-handshake',
+      categoryLabel: { ar: 'منصة عمل • السعودية', en: 'Work • KSA (Client Trip)' },
+      title: {
+        ar: 'Tlaqi — منصة عرض المشاريع والاستثمار',
+        en: 'Tlaqi — Project Showcase & Investor Marketplace',
+      },
+      shortDesc: {
+        ar: 'منصة بأسلوب المتاجر الإلكترونية (E-commerce) تعرض فيها فرق العمل مشاريعها ليدخل المستثمرون للاستثمار فيها، مع ميزة المقارنة بين المشاريع.',
+        en: 'E-commerce-style marketplace where creators showcase their businesses and projects for investors to compare side-by-side and invest in.',
+      },
+      learned: {
+        ar: 'تحسين طلبات الـ API باستخدام RxJS لتقليل تأخير التحميل، وبناء واجهات عرض ومقارنة المشاريع بـ Angular و Tailwind CSS.',
+        en: 'Optimized API requests with RxJS to eliminate loading delays and built project showcase and comparison views with Angular & Tailwind CSS.',
+      },
+      features: {
+        ar: [
+          'عرض الأعمال والمشاريع للمستثمرين بأسلوب E-commerce منظم',
+          'أداة مقارنة تفصيلية بين المشاريع لاختيار أنسب فرصة استثمارية',
+          'أداء سريع بفضل تحسين تدفقات RxJS ودعم اللغتين والوضع الداكن',
+        ],
+        en: [
+          'E-commerce-style project listings tailored for investors',
+          'Side-by-side project comparison to evaluate investment opportunities',
+          'Fast RxJS API orchestration with bilingual RTL/LTR & dark mode',
+        ],
+      },
+      tech: ['Angular', 'RxJS', 'Tailwind CSS', 'REST APIs', 'i18n', 'Dark Mode'],
+      capabilities: ['i18n', 'darkMode'],
+      liveUrl: null,
+      repoUrl: null,
+      videos: [
+        {
+          src: 'videos/tlaqi.mp4',
+          label: { ar: 'شاهد فيديو tlaqi', en: 'Watch tlaqi Demo' },
+        },
+      ],
+    },
+    {
+      id: 'graduation-evoting',
+      category: 'personal',
+      gradient: 'linear-gradient(135deg, #6366f1 0%, #10b981 100%)',
+      image: 'images/vote.png',
+      icon: 'fa-solid fa-check-to-slot',
+      categoryLabel: { ar: 'مشروع التخرج • AI & كاميرا', en: 'Graduation Project • AI' },
+      title: {
+        ar: 'منصة الانتخابات الإلكترونية بالذكاء الاصطناعي',
+        en: 'AI-Verified Online E-Voting Platform',
+      },
+      shortDesc: {
+        ar: 'مشروع التخرج: نظام انتخابات أونلاين يتيح للمستخدم التسجيل برفع صورة البطاقة والتقاط صورة شخصية عبر الكاميرا، ثم التحقق من هويته بالذكاء الاصطناعي عند التصويت بمقارنة صورة الكاميرا المباشرة بصورة التسجيل وصورة البطاقة.',
+        en: 'Graduation project: Online voting system where users register with their national ID card and live camera selfie, and AI verifies voter identity before casting a vote by matching a live camera capture against both the registered selfie and ID photo.',
+      },
+      learned: {
+        ar: 'بناء تدفق التحقق البيومتري داخل المتصفح عبر فتح الكاميرا والتقاط الصور، وربطه بنموذج الذكاء الاصطناعي لمقارنة الوجه بالبطاقة والصورة المسجلة لمنع انتحال الهوية.',
+        en: 'Built in-browser camera capture workflows for registration and voting, integrating AI face comparison against both the stored selfie and national ID image to prevent impersonation.',
+      },
+      features: {
+        ar: [
+          'تسجيل الناخب عبر رفع صورة البطاقة والتقاط صورة شخصية بفتح الكاميرا',
+          'التحقق الذكي بالـ AI عند التصويت بمقارنة الصورة المباشرة مع صورة التسجيل والبطاقة',
+          'ضمان نزاهة التصويت ومنع التكرار أو انتحال الهوية',
+        ],
+        en: [
+          'Voter registration with national ID upload and live camera selfie capture',
+          'AI facial verification at voting time matching live capture to both registration & ID photos',
+          'Tamper-resistant voting flow preventing impersonation and duplicate votes',
+        ],
+      },
+      tech: ['Web Camera API', 'AI Face Verification', 'Front-end', 'REST APIs'],
+      liveUrl: 'https://morezk12.github.io/Project-Graduate',
+      repoUrl: null,
+    },
+    {
+      id: 'travel-website',
+      category: 'personal',
+      gradient: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)',
+      image: 'images/travel.png',
+      icon: 'fa-solid fa-plane-departure',
+      categoryLabel: { ar: 'مشروع شخصي • HTML/CSS/JS', en: 'Personal • HTML/CSS/JS' },
+      title: {
+        ar: 'Travel — موقع سياحة وسفر متجاوب',
+        en: 'Travel — Responsive Travel & Tourism Website',
+      },
+      shortDesc: {
+        ar: 'موقع سفر وسياحة بسيط وأنيق مبني بـ HTML و CSS و JavaScript لعرض الوجهات السياحية والعروض بتصميم متجاوب.',
+        en: 'Clean and responsive travel and tourism website built with HTML, CSS, and JavaScript showcasing destinations and travel offers.',
+      },
+      learned: {
+        ar: 'تطبيق أساسيات تصميم المواقع المتجاوبة وتنسيق الواجهات والتفاعلات البسيطة باستخدام HTML و CSS و Vanilla JavaScript.',
+        en: 'Applied core responsive web design principles, clean layout structuring, and interactive DOM behaviors using HTML, CSS, and Vanilla JS.',
+      },
+      features: {
+        ar: [
+          'تصميم جذاب ومتجاوب لعرض الوجهات والرحلات السياحية',
+          'بناء كامل بدون مكتبات خارجية بـ HTML و CSS و JS',
+          'تفاعلات سلسة وتجربة تصفح مريحة على الموبايل والكمبيوتر',
+        ],
+        en: [
+          'Clean, responsive showcase for destinations and travel packages',
+          'Built from scratch with pure HTML5, CSS3, and Vanilla JavaScript',
+          'Smooth interactive UI adapted for mobile and desktop screens',
+        ],
+      },
+      tech: ['HTML5', 'CSS3', 'JavaScript'],
+      liveUrl: 'https://morezk12.github.io/Travel',
+      repoUrl: null,
     },
     {
       id: 'angular-ecommerce',
       category: 'personal',
       gradient: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
+      image: 'images/ecommerce.png',
       icon: 'fa-solid fa-cart-shopping',
-      categoryLabel: { ar: 'مشروع شخصي', en: 'Personal Project' },
+      categoryLabel: { ar: 'مشروع شخصي • Angular', en: 'Personal • Angular' },
       title: {
         ar: 'Angular E-commerce Storefront',
         en: 'Angular E-commerce Storefront',
@@ -544,15 +778,16 @@ const PORTFOLIO_DATA = {
         ],
       },
       tech: ['Angular', 'TypeScript', 'Bootstrap', 'REST APIs'],
-      liveUrl: 'https://github.com',
-      repoUrl: 'https://github.com',
+      liveUrl: 'https://morezk12.github.io/Angular-Ecommerce/#/home',
+      repoUrl: null,
     },
     {
       id: 'netflix-clone',
       category: 'personal',
       gradient: 'linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)',
+      image: 'images/netflix.png',
       icon: 'fa-solid fa-film',
-      categoryLabel: { ar: 'مشروع شخصي • GitHub', en: 'Personal • GitHub' },
+      categoryLabel: { ar: 'مشروع شخصي • Angular', en: 'Personal • Angular' },
       title: {
         ar: 'Netflix Clone — منصة تصفح الأفلام',
         en: 'Netflix Clone — Movie Browsing UI',
@@ -578,18 +813,19 @@ const PORTFOLIO_DATA = {
         ],
       },
       tech: ['Angular', 'TypeScript', 'Services', 'Bootstrap'],
-      liveUrl: 'https://github.com',
-      repoUrl: 'https://github.com',
+      liveUrl: 'https://morezk12.github.io/NetFlix-Videos/',
+      repoUrl: null,
     },
     {
       id: 'accelon',
       category: 'personal',
       gradient: 'linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)',
+      image: 'images/accelonHelth.png',
       icon: 'fa-solid fa-wand-magic-sparkles',
-      categoryLabel: { ar: 'مشروع شخصي', en: 'Personal Project' },
+      categoryLabel: { ar: 'مشروع شخصي • Angular', en: 'Personal • Angular' },
       title: {
-        ar: 'Accelon Website',
-        en: 'Accelon Website',
+        ar: 'Accelon Health Website',
+        en: 'Accelon Health Website',
       },
       shortDesc: {
         ar: 'تطبيق Angular متجاوب مبني بـ Tailwind CSS مع حركات تفاعلية (Animations) وعناصر واجهة عصرية.',
@@ -612,15 +848,16 @@ const PORTFOLIO_DATA = {
         ],
       },
       tech: ['Angular', 'Tailwind CSS', 'Animations', 'TypeScript'],
-      liveUrl: 'https://github.com',
-      repoUrl: 'https://github.com',
+      liveUrl: 'https://accelonhealth.vercel.app/home',
+      repoUrl: null,
     },
     {
       id: 'vision-academy',
       category: 'personal',
       gradient: 'linear-gradient(135deg, #14b8a6 0%, #3b82f6 100%)',
+      image: 'images/visionAcademy.png',
       icon: 'fa-solid fa-book-open-reader',
-      categoryLabel: { ar: 'مشروع شخصي • GitHub', en: 'Personal • GitHub' },
+      categoryLabel: { ar: 'مشروع شخصي • موقع تعليمي', en: 'Personal • Educational' },
       title: {
         ar: 'Vision Academy Website',
         en: 'Vision Academy Website',
@@ -646,8 +883,8 @@ const PORTFOLIO_DATA = {
         ],
       },
       tech: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
-      liveUrl: 'https://github.com',
-      repoUrl: 'https://github.com',
+      liveUrl: 'https://morezk12.github.io/VISION-ACADEMYS',
+      repoUrl: null,
     },
   ],
 };
@@ -677,6 +914,12 @@ const projectsGrid = document.getElementById('projectsGrid');
 const projectModal = document.getElementById('projectModal');
 const modalBody = document.getElementById('modalBody');
 const modalCloseBtn = document.getElementById('modalClose');
+const videoModal = document.getElementById('videoModal');
+const videoModalCloseBtn = document.getElementById('videoModalClose');
+const videoModalBadge = document.getElementById('videoModalBadge');
+const videoModalTitle = document.getElementById('videoModalTitle');
+const videoModalTabs = document.getElementById('videoModalTabs');
+const projectVideoPlayer = document.getElementById('projectVideoPlayer');
 const toastEl = document.getElementById('toast');
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 const contactForm = document.getElementById('contactForm');
@@ -825,18 +1068,49 @@ function renderEducation() {
   if (!eduGrid) return;
   eduGrid.innerHTML = PORTFOLIO_DATA.education
     .map(
-      (edu) => `
+      (edu, idx) => `
       <article class="edu-card">
-        <div class="edu-icon"><i class="${edu.icon}"></i></div>
-        <div>
-          <span class="edu-period">${edu.period}</span>
-          <h3 class="edu-title">${edu.title[currentLang]}</h3>
-          <p class="edu-place">${edu.place[currentLang]}</p>
+        ${
+          edu.image
+            ? `<button type="button" class="edu-media" data-edu-index="${idx}" aria-label="${edu.title[currentLang]}">
+                <img src="${encodeURI(edu.image)}" alt="${edu.title[currentLang]}" loading="lazy" />
+                <span class="edu-zoom-badge" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+              </button>`
+            : ''
+        }
+        <div class="edu-head">
+          <div class="edu-icon"><i class="${edu.icon}"></i></div>
+          <div>
+            <span class="edu-period">${edu.period}</span>
+            <h3 class="edu-title">${edu.title[currentLang]}</h3>
+            <p class="edu-place">${edu.place[currentLang]}</p>
+          </div>
         </div>
       </article>
     `
     )
     .join('');
+}
+
+function openEduImageModal(index) {
+  const edu = PORTFOLIO_DATA.education[index];
+  if (!edu?.image || !projectModal || !modalBody) return;
+
+  modalBody.innerHTML = `
+    <div class="edu-head">
+      <div class="edu-icon"><i class="${edu.icon}"></i></div>
+      <div>
+        <span class="edu-period">${edu.period}</span>
+        <h3 class="modal-title" id="modalTitle">${edu.title[currentLang]}</h3>
+        <p class="edu-place">${edu.place[currentLang]}</p>
+      </div>
+    </div>
+    <img class="edu-lightbox-img" src="${encodeURI(edu.image)}" alt="${edu.title[currentLang]}" />
+  `;
+
+  projectModal.classList.add('open');
+  projectModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
 }
 
 function renderSkills() {
@@ -873,6 +1147,24 @@ function renderSkills() {
   });
 }
 
+function renderCapabilities(capabilities) {
+  if (!capabilities || !capabilities.length) return '';
+  return `
+    <div class="project-highlights">
+      ${
+        capabilities.includes('i18n')
+          ? `<span class="cap-badge cap-i18n"><i class="fa-solid fa-language"></i><span>${t('projects.capI18n')}</span></span>`
+          : ''
+      }
+      ${
+        capabilities.includes('darkMode')
+          ? `<span class="cap-badge cap-dark"><i class="fa-solid fa-circle-half-stroke"></i><span>${t('projects.capDark')}</span></span>`
+          : ''
+      }
+    </div>
+  `;
+}
+
 function renderProjects() {
   if (!projectsGrid) return;
   const filtered =
@@ -884,18 +1176,32 @@ function renderProjects() {
     .map(
       (project, idx) => `
       <article class="project-card" style="animation-delay: ${idx * 60}ms">
-        <div class="project-preview" style="background: ${project.gradient}">
-          <div class="preview-pattern" aria-hidden="true"></div>
+        <div class="project-preview ${project.image ? 'has-image' : ''}" style="background: ${project.gradient}">
+          ${
+            project.image
+              ? `<img class="project-preview-img" src="${encodeURI(project.image)}" alt="${project.title[currentLang]}" loading="lazy" />`
+              : `<div class="preview-pattern" aria-hidden="true"></div>`
+          }
           <div class="project-preview-top">
             <span class="project-cat-badge">${project.categoryLabel[currentLang]}</span>
+            ${
+              project.videos && project.videos.length
+                ? `<button type="button" class="preview-play-fab" data-video-project="${project.id}" aria-label="${t('projects.watchVideo')}" title="${t('projects.watchVideo')}">
+                    <i class="fa-solid fa-play"></i>
+                  </button>`
+                : ''
+            }
           </div>
-          <div class="project-preview-icon">
-            <i class="${project.icon}"></i>
-          </div>
+          ${
+            project.image
+              ? ''
+              : `<div class="project-preview-icon"><i class="${project.icon}"></i></div>`
+          }
         </div>
         <div class="project-body">
           <h3 class="project-title">${project.title[currentLang]}</h3>
           <p class="project-desc">${project.shortDesc[currentLang]}</p>
+          ${renderCapabilities(project.capabilities)}
           <div class="project-tech">
             ${project.tech.map((tech) => `<span class="tag-chip">${tech}</span>`).join('')}
           </div>
@@ -905,12 +1211,28 @@ function renderProjects() {
               <i class="fa-solid fa-arrow-left rtl-flip"></i>
             </button>
             <div class="project-links">
-              <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="${t('projects.liveDemo')}" title="${t('projects.liveDemo')}">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-              <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="${t('projects.sourceCode')}" title="${t('projects.sourceCode')}">
-                <i class="fa-brands fa-github"></i>
-              </a>
+              ${
+                project.videos && project.videos.length
+                  ? `<button type="button" class="project-video-btn" data-video-project="${project.id}">
+                      <i class="fa-solid fa-play"></i>
+                      <span>${project.videos.length > 1 ? t('projects.watchVideos') : t('projects.watchVideo')}</span>
+                    </button>`
+                  : ''
+              }
+              ${
+                project.liveUrl
+                  ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="${t('projects.liveDemo')}" title="${t('projects.liveDemo')}">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>`
+                  : ''
+              }
+              ${
+                project.repoUrl
+                  ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="${t('projects.sourceCode')}" title="${t('projects.sourceCode')}">
+                      <i class="fa-brands fa-github"></i>
+                    </a>`
+                  : ''
+              }
             </div>
           </div>
         </div>
@@ -957,8 +1279,15 @@ function openProjectModal(projectId) {
       </div>
     </div>
 
+    ${
+      project.image
+        ? `<div class="modal-shot"><img src="${encodeURI(project.image)}" alt="${project.title[currentLang]}" /></div>`
+        : ''
+    }
+
     <div class="modal-section">
       <p>${project.shortDesc[currentLang]}</p>
+      ${renderCapabilities(project.capabilities)}
     </div>
 
     <div class="modal-section">
@@ -983,14 +1312,35 @@ function openProjectModal(projectId) {
     </div>
 
     <div class="modal-actions">
-      <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        <span>${t('projects.liveDemo')}</span>
-      </a>
-      <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-        <i class="fa-brands fa-github"></i>
-        <span>${t('projects.sourceCode')}</span>
-      </a>
+      ${
+        project.videos && project.videos.length
+          ? project.videos
+              .map(
+                (vid, idx) => `
+          <button type="button" class="btn btn-primary" data-open-video="${project.id}" data-video-index="${idx}">
+            <i class="fa-solid fa-circle-play"></i>
+            <span>${vid.label[currentLang]}</span>
+          </button>`
+              )
+              .join('')
+          : ''
+      }
+      ${
+        project.liveUrl
+          ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>${t('projects.liveDemo')}</span>
+            </a>`
+          : ''
+      }
+      ${
+        project.repoUrl
+          ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <i class="fa-brands fa-github"></i>
+              <span>${t('projects.sourceCode')}</span>
+            </a>`
+          : ''
+      }
     </div>
   `;
 
@@ -1003,13 +1353,121 @@ function closeProjectModal() {
   if (!projectModal) return;
   projectModal.classList.remove('open');
   projectModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  if (!videoModal?.classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
 }
 
+/* ==========================================================================
+   Video Preview Popup Modal
+   ========================================================================== */
+function loadVideoAtIndex(project, index) {
+  if (!project?.videos?.length || !projectVideoPlayer) return;
+  const safeIndex = Math.max(0, Math.min(index, project.videos.length - 1));
+  const video = project.videos[safeIndex];
+
+  videoModalTabs?.querySelectorAll('.video-tab-btn').forEach((btn, idx) => {
+    btn.classList.toggle('active', idx === safeIndex);
+  });
+
+  projectVideoPlayer.pause();
+  projectVideoPlayer.muted = true;
+  projectVideoPlayer.defaultMuted = true;
+  projectVideoPlayer.src = encodeURI(video.src);
+  projectVideoPlayer.load();
+  const playPromise = projectVideoPlayer.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch(() => {});
+  }
+}
+
+function openVideoModal(projectId, initialIndex = 0) {
+  const project = PORTFOLIO_DATA.projects.find((p) => p.id === projectId);
+  if (!project?.videos?.length || !videoModal || !projectVideoPlayer) return;
+
+  if (videoModalBadge) {
+    videoModalBadge.textContent = project.categoryLabel[currentLang];
+  }
+  if (videoModalTitle) {
+    videoModalTitle.textContent = project.title[currentLang];
+  }
+
+  if (videoModalTabs) {
+    if (project.videos.length > 1) {
+      videoModalTabs.hidden = false;
+      videoModalTabs.innerHTML = project.videos
+        .map(
+          (vid, idx) => `
+          <button type="button" class="video-tab-btn ${idx === initialIndex ? 'active' : ''}" data-video-tab="${idx}">
+            <i class="fa-solid fa-play"></i>
+            <span>${vid.label[currentLang]}</span>
+          </button>
+        `
+        )
+        .join('');
+    } else {
+      videoModalTabs.hidden = true;
+      videoModalTabs.innerHTML = '';
+    }
+  }
+
+  videoModal.dataset.activeProject = projectId;
+  loadVideoAtIndex(project, initialIndex);
+
+  videoModal.classList.add('open');
+  videoModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  if (!videoModal) return;
+  if (projectVideoPlayer) {
+    projectVideoPlayer.pause();
+    projectVideoPlayer.removeAttribute('src');
+    projectVideoPlayer.load();
+  }
+  videoModal.classList.remove('open');
+  videoModal.setAttribute('aria-hidden', 'true');
+  delete videoModal.dataset.activeProject;
+  if (!projectModal?.classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
+}
+
+eduGrid?.addEventListener('click', (e) => {
+  const eduBtn = e.target.closest('[data-edu-index]');
+  if (eduBtn) {
+    openEduImageModal(Number(eduBtn.getAttribute('data-edu-index')));
+  }
+});
+
 projectsGrid?.addEventListener('click', (e) => {
+  const videoBtn = e.target.closest('[data-video-project]');
+  if (videoBtn) {
+    openVideoModal(videoBtn.getAttribute('data-video-project'), 0);
+    return;
+  }
   const btn = e.target.closest('[data-project-id]');
   if (btn) {
     openProjectModal(btn.getAttribute('data-project-id'));
+  }
+});
+
+modalBody?.addEventListener('click', (e) => {
+  const vidBtn = e.target.closest('[data-open-video]');
+  if (vidBtn) {
+    const projectId = vidBtn.getAttribute('data-open-video');
+    const vidIdx = Number(vidBtn.getAttribute('data-video-index') || 0);
+    openVideoModal(projectId, vidIdx);
+  }
+});
+
+videoModalTabs?.addEventListener('click', (e) => {
+  const tabBtn = e.target.closest('[data-video-tab]');
+  if (!tabBtn || !videoModal) return;
+  const project = PORTFOLIO_DATA.projects.find((p) => p.id === videoModal.dataset.activeProject);
+  if (project) {
+    loadVideoAtIndex(project, Number(tabBtn.getAttribute('data-video-tab')));
   }
 });
 
@@ -1017,9 +1475,17 @@ modalCloseBtn?.addEventListener('click', closeProjectModal);
 projectModal?.addEventListener('click', (e) => {
   if (e.target === projectModal) closeProjectModal();
 });
+videoModalCloseBtn?.addEventListener('click', closeVideoModal);
+videoModal?.addEventListener('click', (e) => {
+  if (e.target === videoModal) closeVideoModal();
+});
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && projectModal?.classList.contains('open')) {
-    closeProjectModal();
+  if (e.key === 'Escape') {
+    if (videoModal?.classList.contains('open')) {
+      closeVideoModal();
+    } else if (projectModal?.classList.contains('open')) {
+      closeProjectModal();
+    }
   }
 });
 
