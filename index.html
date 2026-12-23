@@ -823,6 +823,10 @@
         </div>
         <div class="video-tabs" id="videoModalTabs" hidden></div>
         <div class="video-frame">
+          <div class="video-loader" id="videoLoader" aria-live="polite">
+            <div class="video-spinner"></div>
+            <span class="video-loader-text" data-i18n="video.loading">جاري تحميل الفيديو...</span>
+          </div>
           <video
             id="projectVideoPlayer"
             controls

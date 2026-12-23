@@ -66,6 +66,7 @@ const TRANSLATIONS = {
     "projects.sourceCode": "GitHub",
     "projects.watchVideo": "شاهد الفيديو",
     "projects.watchVideos": "فيديوهات العرض",
+    "video.loading": "جاري تحميل الفيديو...",
     "projects.capI18n": "ترجمة AR/EN (RTL/LTR)",
     "projects.capDark": "الوضع الداكن (Dark Mode)",
     "projects.learnedTitle": "الدور وما تم تنفيذه وتعلمه",
@@ -163,6 +164,7 @@ const TRANSLATIONS = {
     "projects.sourceCode": "GitHub",
     "projects.watchVideo": "Watch Video",
     "projects.watchVideos": "Watch Videos",
+    "video.loading": "Loading video...",
     "projects.capI18n": "Bilingual AR/EN (RTL/LTR)",
     "projects.capDark": "Dark & Light Mode",
     "projects.learnedTitle": "Role, Architecture & Learnings",
@@ -1068,6 +1070,7 @@ const videoModalTitle = document.getElementById("videoModalTitle");
 const videoModalTabs = document.getElementById("videoModalTabs");
 const projectVideoPlayer = document.getElementById("projectVideoPlayer");
 const projectVideoIframe = document.getElementById("projectVideoIframe");
+const videoLoader = document.getElementById("videoLoader");
 const toastEl = document.getElementById("toast");
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 const contactForm = document.getElementById("contactForm");
@@ -1525,6 +1528,38 @@ function getGoogleDriveEmbedUrl(url) {
   return match ? `https://drive.google.com/file/d/${match[1]}/preview` : null;
 }
 
+let videoLoaderTimer = null;
+function setVideoLoading(isLoading) {
+  clearTimeout(videoLoaderTimer);
+  if (!videoLoader) return;
+  videoLoader.classList.toggle("hidden", !isLoading);
+}
+
+projectVideoPlayer?.addEventListener("loadstart", () => {
+  if (!projectVideoPlayer.hidden && projectVideoPlayer.getAttribute("src")) {
+    setVideoLoading(true);
+  }
+});
+projectVideoPlayer?.addEventListener("waiting", () => {
+  if (!projectVideoPlayer.hidden && projectVideoPlayer.getAttribute("src")) {
+    setVideoLoading(true);
+  }
+});
+["loadeddata", "canplay", "playing", "error"].forEach((evt) => {
+  projectVideoPlayer?.addEventListener(evt, () => setVideoLoading(false));
+});
+
+projectVideoIframe?.addEventListener("load", () => {
+  if (
+    videoModal?.classList.contains("open") &&
+    !projectVideoIframe.hidden &&
+    projectVideoIframe.getAttribute("src") &&
+    projectVideoIframe.getAttribute("src") !== "about:blank"
+  ) {
+    setVideoLoading(false);
+  }
+});
+
 function loadVideoAtIndex(project, index) {
   if (!project?.videos?.length) return;
   const safeIndex = Math.max(0, Math.min(index, project.videos.length - 1));
@@ -1533,6 +1568,8 @@ function loadVideoAtIndex(project, index) {
   videoModalTabs?.querySelectorAll(".video-tab-btn").forEach((btn, idx) => {
     btn.classList.toggle("active", idx === safeIndex);
   });
+
+  setVideoLoading(true);
 
   const driveEmbed = getGoogleDriveEmbedUrl(video.src);
   if (driveEmbed && projectVideoIframe) {
@@ -1544,6 +1581,7 @@ function loadVideoAtIndex(project, index) {
     }
     projectVideoIframe.hidden = false;
     projectVideoIframe.src = driveEmbed;
+    videoLoaderTimer = setTimeout(() => setVideoLoading(false), 12000);
     return;
   }
 
@@ -1606,6 +1644,7 @@ function openVideoModal(projectId, initialIndex = 0) {
 
 function closeVideoModal() {
   if (!videoModal) return;
+  setVideoLoading(false);
   if (projectVideoPlayer) {
     projectVideoPlayer.pause();
     projectVideoPlayer.removeAttribute("src");
