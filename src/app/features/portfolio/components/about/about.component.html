@@ -1,0 +1,48 @@
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Portrait Card -->
+      <div class="about-visual" appReveal [revealDelay]="80">
+        <div class="about-photo-card" appTilt>
+          <div class="about-photo-glow" aria-hidden="true"></div>
+          <div class="about-photo-dots" aria-hidden="true"></div>
+          <img
+            src="images/profile.png"
+            alt="Mohamed Rezk Mohamed"
+            class="about-photo"
+            loading="lazy"
+          />
+          <div class="about-exp-badge">
+            <span class="aeb-num">2+</span>
+            <span class="aeb-label">{{ 'about.badge' | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Content -->
+      <div class="about-content" appReveal [revealDelay]="160">
+        <span class="section-tag">
+          <i class="fa-solid fa-user-tie"></i>
+          <span>{{ 'about.tag' | translate }}</span>
+        </span>
+        <h2 class="about-title">{{ 'about.title' | translate }}</h2>
+        <p class="about-lead">{{ 'about.p1' | translate }}</p>
+        <p class="about-text">{{ 'about.p2' | translate }}</p>
+
+        <div class="about-highlights">
+          @for (item of highlights; track item.titleKey) {
+            <div class="about-item">
+              <div class="about-item-icon">
+                <i [class]="item.icon"></i>
+              </div>
+              <div>
+                <h3>{{ item.titleKey | translate }}</h3>
+                <p>{{ item.descKey | translate }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

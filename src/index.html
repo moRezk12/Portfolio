@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>محمد رزق محمد | مطور واجهات أمامية (Angular)</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="معرض أعمال محمد رزق محمد - مطور واجهات أمامية متخصص في Angular و TypeScript و RxJS و Tailwind CSS وبناء تطبيقات الويب ثنائية اللغة."
+    />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    <!-- Prevent Theme & Language Flash -->
+    <script>
+      (function () {
+        var savedTheme = localStorage.getItem('portfolio_theme');
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+
+        var savedLang = localStorage.getItem('portfolio_lang') || 'ar';
+        document.documentElement.setAttribute('lang', savedLang);
+        document.documentElement.setAttribute(
+          'dir',
+          savedLang === 'ar' ? 'rtl' : 'ltr'
+        );
+      })();
+    </script>
+
+    <!-- Google Fonts: Cairo (AR), Plus Jakarta Sans & Space Grotesk (EN), JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

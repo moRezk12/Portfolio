@@ -1,0 +1,87 @@
+<div
+  class="modal-overlay video-modal-overlay"
+  [class.open]="modal.isVideoOpen()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="videoModalTitle"
+  [attr.aria-hidden]="!modal.isVideoOpen()"
+  (click)="onOverlayClick($event)"
+>
+  <div class="modal-dialog video-modal-dialog">
+    <button
+      type="button"
+      class="modal-close"
+      (click)="close()"
+      aria-label="Close video modal"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    @if (modal.videoProject(); as project) {
+      <div class="video-modal-head">
+        <span class="project-cat-badge video-badge">{{
+          project.categoryLabel | translate
+        }}</span>
+        <h3 class="video-modal-title" id="videoModalTitle">
+          {{ project.title | translate }}
+        </h3>
+      </div>
+
+      @if (project.videos && project.videos.length > 1) {
+        <div class="video-tabs">
+          @for (vid of project.videos; track vid.src; let idx = $index) {
+            <button
+              type="button"
+              class="video-tab-btn"
+              [class.active]="modal.videoIndex() === idx"
+              (click)="selectTab(idx)"
+            >
+              <i class="fa-solid fa-play"></i>
+              <span>{{ vid.label | translate }}</span>
+            </button>
+          }
+        </div>
+      }
+
+      <div class="video-frame">
+        <div
+          class="video-loader"
+          [class.hidden]="!isLoading()"
+          aria-live="polite"
+        >
+          <div class="video-spinner"></div>
+          <span class="video-loader-text">{{
+            'video.loading' | translate
+          }}</span>
+        </div>
+
+        @if (driveEmbedUrl(); as embedUrl) {
+          <iframe
+            [src]="embedUrl | safeUrl"
+            title="Project Video Preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            (load)="onIframeLoad()"
+          ></iframe>
+        } @else {
+          @if (directVideoSrc(); as videoSrc) {
+            <video
+              #videoPlayer
+              [src]="videoSrc"
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              (loadstart)="onVideoLoading()"
+              (waiting)="onVideoLoading()"
+              (loadeddata)="onVideoReady()"
+              (canplay)="onVideoReady()"
+              (playing)="onVideoReady()"
+              (error)="onVideoReady()"
+            ></video>
+          }
+        }
+      </div>
+    }
+  </div>
+</div>

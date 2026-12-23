@@ -1,0 +1,161 @@
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="contact-wrapper" appReveal>
+      <div class="contact-info">
+        <span class="section-tag">
+          <i class="fa-solid fa-bolt"></i>
+          <span>{{ 'contact.tag' | translate }}</span>
+        </span>
+        <h2 class="contact-title">{{ 'contact.title' | translate }}</h2>
+        <p class="contact-desc">{{ 'contact.desc' | translate }}</p>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="cc-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="cc-body">
+              <span class="cc-label">{{
+                'contact.emailLabel' | translate
+              }}</span>
+              <div class="cc-value-row">
+                <a [href]="'mailto:' + emailAddress" class="cc-value">{{
+                  emailAddress
+                }}</a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  (click)="copyEmail()"
+                  aria-label="Copy Email"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="cc-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="cc-body">
+              <span class="cc-label">{{
+                'contact.phoneLabel' | translate
+              }}</span>
+              <a href="tel:+201012344792" class="cc-value" dir="ltr"
+                >+201012344792</a
+              >
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="cc-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="cc-body">
+              <span class="cc-label">{{
+                'contact.locationLabel' | translate
+              }}</span>
+              <span class="cc-value">{{
+                'contact.locationValue' | translate
+              }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-socials">
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a
+            href="https://wa.me/201012344792"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a [href]="'mailto:' + emailAddress" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <form
+        class="contact-form"
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="senderName">{{ 'contact.formName' | translate }}</label>
+          <input
+            type="text"
+            id="senderName"
+            formControlName="name"
+            [placeholder]="'contact.formNamePh' | translate"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="senderEmail">{{ 'contact.formEmail' | translate }}</label>
+          <input
+            type="email"
+            id="senderEmail"
+            formControlName="email"
+            [placeholder]="'contact.formEmailPh' | translate"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="senderPhone">{{ 'contact.formPhone' | translate }}</label>
+          <input
+            type="tel"
+            id="senderPhone"
+            formControlName="phone"
+            dir="ltr"
+            [placeholder]="'contact.formPhonePh' | translate"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="senderMessage">{{
+            'contact.formMessage' | translate
+          }}</label>
+          <textarea
+            id="senderMessage"
+            formControlName="message"
+            rows="4"
+            [placeholder]="'contact.formMessagePh' | translate"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full"
+          appMagnetic
+          [disabled]="isSending()"
+        >
+          <span>{{
+            (isSending() ? 'contact.formSending' : 'contact.formSubmit')
+              | translate
+          }}</span>
+          <i
+            [class]="
+              isSending()
+                ? 'fa-solid fa-spinner fa-spin'
+                : 'fa-solid fa-paper-plane'
+            "
+          ></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

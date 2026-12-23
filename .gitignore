@@ -1,0 +1,15 @@
+# Dependencies & build output
+/node_modules
+/dist
+/.angular
+/out-tsc
+
+# Environment & IDE
+.env
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Large local video backups (videos are hosted externally on Google Drive)
+/videos

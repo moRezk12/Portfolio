@@ -1,0 +1,156 @@
+<div
+  class="modal-overlay"
+  [class.open]="modal.isDetailsOpen()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+  [attr.aria-hidden]="!modal.isDetailsOpen()"
+  (click)="onOverlayClick($event)"
+>
+  <div class="modal-dialog">
+    <button
+      type="button"
+      class="modal-close"
+      (click)="modal.closeDetails()"
+      aria-label="Close modal"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-content">
+      @if (modal.activeProject(); as project) {
+        <div class="modal-banner" [style.background]="project.gradient">
+          <i [class]="project.icon"></i>
+          <div>
+            <span class="project-cat-badge">{{
+              project.categoryLabel | translate
+            }}</span>
+            <h3 class="modal-title" id="modalTitle">
+              {{ project.title | translate }}
+            </h3>
+          </div>
+        </div>
+
+        @if (project.image) {
+          <div class="modal-shot">
+            <img [src]="project.image" [alt]="project.title | translate" />
+          </div>
+        }
+
+        <div class="modal-section">
+          <p>{{ project.shortDesc | translate }}</p>
+          @if (project.capabilities; as caps) {
+            @if (caps.length) {
+              <div class="project-highlights">
+                @if (caps.includes('i18n')) {
+                  <span class="cap-badge cap-i18n">
+                    <i class="fa-solid fa-language"></i>
+                    <span>{{ 'projects.capI18n' | translate }}</span>
+                  </span>
+                }
+                @if (caps.includes('darkMode')) {
+                  <span class="cap-badge cap-dark">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                    <span>{{ 'projects.capDark' | translate }}</span>
+                  </span>
+                }
+              </div>
+            }
+          }
+        </div>
+
+        <div class="modal-section">
+          <h4>
+            <i class="fa-solid fa-lightbulb"></i>
+            {{ 'projects.learnedTitle' | translate }}
+          </h4>
+          <p>{{ project.learned | translate }}</p>
+        </div>
+
+        <div class="modal-section">
+          <h4>
+            <i class="fa-solid fa-check-double"></i>
+            {{ 'projects.featuresTitle' | translate }}
+          </h4>
+          <ul class="modal-features">
+            @for (feat of project.features[i18n.lang()]; track feat) {
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span>{{ feat }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="modal-section">
+          <h4>
+            <i class="fa-solid fa-microchip"></i>
+            {{ 'projects.techTitle' | translate }}
+          </h4>
+          <div class="timeline-tags">
+            @for (tech of project.tech; track tech) {
+              <span class="tag-chip">{{ tech }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          @if (project.videos?.length) {
+            @for (vid of project.videos; track vid.src; let idx = $index) {
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="openVideo(project, idx)"
+              >
+                <i class="fa-solid fa-circle-play"></i>
+                <span>{{ vid.label | translate }}</span>
+              </button>
+            }
+          }
+          @if (project.liveUrl) {
+            <a
+              [href]="project.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>{{ 'projects.liveDemo' | translate }}</span>
+            </a>
+          }
+          @if (project.repoUrl) {
+            <a
+              [href]="project.repoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <i class="fa-brands fa-github"></i>
+              <span>{{ 'projects.sourceCode' | translate }}</span>
+            </a>
+          }
+        </div>
+      } @else {
+        @if (modal.activeEducation(); as edu) {
+          <div class="edu-head">
+            <div class="edu-icon"><i [class]="edu.icon"></i></div>
+            <div>
+              <span class="edu-period">{{ edu.period }}</span>
+              <h3 class="modal-title" id="modalTitle">
+                {{ edu.title | translate }}
+              </h3>
+              <p class="edu-place">{{ edu.place | translate }}</p>
+            </div>
+          </div>
+          @if (edu.image) {
+            <img
+              class="edu-lightbox-img"
+              [src]="edu.image"
+              [alt]="edu.title | translate"
+            />
+          }
+        }
+      }
+    </div>
+  </div>
+</div>

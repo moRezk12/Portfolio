@@ -1,0 +1,52 @@
+<section class="skills section" id="skills">
+  <div class="container">
+    <div class="section-header" appReveal>
+      <span class="section-tag">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>{{ 'skills.tag' | translate }}</span>
+      </span>
+      <h2 class="section-title">{{ 'skills.title' | translate }}</h2>
+      <p class="section-subtitle">{{ 'skills.subtitle' | translate }}</p>
+    </div>
+
+    <div class="filter-tabs" appReveal role="tablist" aria-label="Skill Categories">
+      @for (tab of tabs; track tab.key) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="activeFilter() === tab.key"
+          (click)="selectFilter(tab.key)"
+        >
+          {{ tab.labelKey | translate }}
+        </button>
+      }
+    </div>
+
+    <div class="skills-grid">
+      @for (skill of filteredSkills(); track skill.name; let idx = $index) {
+        <article class="skill-card" [style.animation-delay.ms]="idx * 45">
+          <div class="skill-top">
+            <div class="skill-head">
+              <div class="skill-icon"><i [class]="skill.icon"></i></div>
+              <h3 class="skill-name">{{ skill.name }}</h3>
+            </div>
+            <span class="skill-level-num">{{ skill.level }}%</span>
+          </div>
+          <p class="skill-note">{{ skill.note | translate }}</p>
+          <div
+            class="skill-bar"
+            role="progressbar"
+            [attr.aria-valuenow]="skill.level"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div
+              class="skill-bar-fill"
+              [style.width.%]="barsReady() ? skill.level : 0"
+            ></div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

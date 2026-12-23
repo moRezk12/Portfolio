@@ -1,0 +1,97 @@
+<header class="site-header" [class.scrolled]="isScrolled()">
+  <!-- Scroll Progress Bar -->
+  <div
+    class="scroll-progress"
+    [style.width.%]="scrollPercent()"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container header-inner">
+    <a href="#home" class="brand" aria-label="Home">
+      <div class="brand-mark">
+        <span>MR</span>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">{{ 'brand.name' | translate }}</span>
+        <span class="brand-role">{{ 'brand.role' | translate }}</span>
+      </div>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary Navigation">
+      <ul class="nav-list">
+        @for (item of navLinks; track item.id) {
+          <li>
+            <a
+              [href]="'#' + item.id"
+              class="nav-link"
+              [class.active]="activeSection() === item.id"
+            >
+              {{ item.labelKey | translate }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <!-- Language Toggle -->
+      <button
+        type="button"
+        class="control-btn lang-btn"
+        (click)="toggleLanguage()"
+        aria-label="Switch Language"
+        title="Switch Language"
+      >
+        <i class="fa-solid fa-globe"></i>
+        <span>{{ i18n.lang() === 'ar' ? 'EN' : 'عربي' }}</span>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button
+        type="button"
+        class="control-btn theme-btn"
+        (click)="toggleTheme()"
+        aria-label="Toggle Dark and Light Mode"
+        title="Toggle Theme"
+      >
+        <i class="fa-solid fa-sun icon-sun"></i>
+        <i class="fa-solid fa-moon icon-moon"></i>
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button
+        type="button"
+        class="control-btn mobile-toggle"
+        (click)="toggleMobileMenu()"
+        aria-label="Open Navigation Menu"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-controls="mobileDrawer"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    class="mobile-drawer"
+    id="mobileDrawer"
+    [class.open]="mobileMenuOpen()"
+    [attr.aria-hidden]="!mobileMenuOpen()"
+  >
+    <ul class="mobile-nav-list">
+      @for (item of navLinks; track item.id) {
+        <li>
+          <a
+            [href]="'#' + item.id"
+            class="mobile-nav-link"
+            [class.active]="activeSection() === item.id"
+            (click)="closeMobileMenu()"
+          >
+            {{ item.labelKey | translate }}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</header>

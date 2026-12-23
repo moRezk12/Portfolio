@@ -1,0 +1,134 @@
+<section class="hero section" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="status-pill" appReveal [revealDelay]="0">
+        <span class="pulse-dot"></span>
+        <span>{{ 'hero.status' | translate }}</span>
+      </div>
+
+      <p class="hero-greeting" appReveal [revealDelay]="80">
+        {{ 'hero.greeting' | translate }}
+      </p>
+
+      <h1 class="hero-title" appReveal [revealDelay]="140">
+        <span class="gradient-text">{{ 'hero.name' | translate }}</span>
+      </h1>
+
+      <div class="hero-typing-wrap" appReveal [revealDelay]="200">
+        <span class="typing-prefix">{{ 'hero.rolePrefix' | translate }}</span>
+        <span class="typing-text">{{ typedRole() }}</span>
+        <span class="typing-cursor" aria-hidden="true">|</span>
+      </div>
+
+      <p class="hero-bio" appReveal [revealDelay]="260">
+        {{ 'hero.bio' | translate }}
+      </p>
+
+      <div class="hero-actions" appReveal [revealDelay]="320">
+        <a href="#projects" class="btn btn-primary" appMagnetic>
+          <span>{{ 'hero.ctaProjects' | translate }}</span>
+          <i class="fa-solid fa-arrow-left rtl-flip"></i>
+        </a>
+        <a
+          href="pdf/Mohamed_Rezk-FrontEnd_Angular-Resume.pdf"
+          download="Mohamed_Rezk-FrontEnd_Angular-Resume.pdf"
+          class="btn btn-outline"
+          appMagnetic
+          target="_blank"
+        >
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span>{{ 'hero.ctaCv' | translate }}</span>
+        </a>
+        <a href="#contact" class="btn btn-outline" appMagnetic>
+          <i class="fa-regular fa-paper-plane"></i>
+          <span>{{ 'hero.ctaContact' | translate }}</span>
+        </a>
+      </div>
+
+      <div class="hero-socials" appReveal [revealDelay]="380">
+        <a
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-pill"
+          aria-label="GitHub"
+        >
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </a>
+        <a
+          href="https://linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-pill"
+          aria-label="LinkedIn"
+        >
+          <i class="fa-brands fa-linkedin-in"></i>
+          <span>LinkedIn</span>
+        </a>
+        <a
+          href="mailto:mohamedrazk54@gmail.com"
+          class="social-pill"
+          aria-label="Email"
+        >
+          <i class="fa-solid fa-envelope"></i>
+          <span>mohamedrazk54&#64;gmail.com</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Interactive Angular Code & Stats Card -->
+    <div class="hero-visual" appReveal [revealDelay]="220">
+      <div class="code-card" appTilt>
+        <div class="code-card-top">
+          <div class="window-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="file-name">mohamed.component.ts</span>
+          <span class="badge-live">ANGULAR</span>
+        </div>
+
+        <pre
+          class="code-body"
+          dir="ltr"
+        ><code><span class="tk-kw">&#64;Component</span>({{ '{' }} <span class="tk-prop">selector</span>: <span class="tk-str">'app-portfolio'</span> {{ '}' }})
+<span class="tk-kw">export class</span> <span class="tk-var">MohamedRezkComponent</span> {{ '{' }}
+  <span class="tk-prop">role</span> = <span class="tk-str">'Front-end Developer (Angular)'</span>;
+  <span class="tk-prop">stack</span> = [<span class="tk-str">'Angular'</span>, <span class="tk-str">'TypeScript'</span>, <span class="tk-str">'RxJS'</span>, <span class="tk-str">'Tailwind'</span>];
+  <span class="tk-prop">state</span> = [<span class="tk-str">'NgRx'</span>, <span class="tk-str">'NGXS'</span>];
+  <span class="tk-prop">bilingualRtlLtr</span> = <span class="tk-bool">true</span>;
+{{ '}' }}</code></pre>
+
+        <div class="hero-stats-grid">
+          <div class="stat-box">
+            <span class="stat-value">{{ yearsCount() }}</span
+            ><span class="stat-plus">+</span>
+            <span class="stat-label">{{ 'stats.years' | translate }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">{{ projectsCount() }}</span
+            ><span class="stat-plus">+</span>
+            <span class="stat-label">{{ 'stats.projects' | translate }}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">{{ techCount() }}</span
+            ><span class="stat-plus">+</span>
+            <span class="stat-label">{{ 'stats.tech' | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Badges -->
+      <div class="float-badge float-badge-1" aria-hidden="true">
+        <i class="fa-brands fa-angular"></i>
+        <span>Angular &amp; RxJS</span>
+      </div>
+      <div class="float-badge float-badge-2" aria-hidden="true">
+        <i class="fa-solid fa-language"></i>
+        <span>{{ 'hero.floatingMotion' | translate }}</span>
+      </div>
+    </div>
+  </div>
+</section>

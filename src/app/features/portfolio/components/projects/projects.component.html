@@ -1,0 +1,157 @@
+<section class="projects section" id="projects">
+  <div class="container">
+    <div class="section-header" appReveal>
+      <span class="section-tag">
+        <i class="fa-solid fa-code-branch"></i>
+        <span>{{ 'projects.tag' | translate }}</span>
+      </span>
+      <h2 class="section-title">{{ 'projects.title' | translate }}</h2>
+      <p class="section-subtitle">{{ 'projects.subtitle' | translate }}</p>
+    </div>
+
+    <div class="filter-tabs" appReveal role="tablist" aria-label="Project Categories">
+      @for (tab of tabs; track tab.key) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="activeFilter() === tab.key"
+          (click)="selectFilter(tab.key)"
+        >
+          {{ tab.labelKey | translate }}
+        </button>
+      }
+    </div>
+
+    <div class="projects-grid">
+      @for (project of filteredProjects(); track project.id; let idx = $index) {
+        <article class="project-card" [style.animation-delay.ms]="idx * 60">
+          <div
+            class="project-preview"
+            [class.has-image]="!!project.image"
+            [style.background]="project.gradient"
+          >
+            @if (project.image) {
+              <img
+                class="project-preview-img"
+                [src]="project.image"
+                [alt]="project.title | translate"
+                loading="lazy"
+              />
+            } @else {
+              <div class="preview-pattern" aria-hidden="true"></div>
+            }
+
+            <div class="project-preview-top">
+              <span class="project-cat-badge">{{
+                project.categoryLabel | translate
+              }}</span>
+
+              @if (project.videos?.length) {
+                <button
+                  type="button"
+                  class="preview-play-fab"
+                  (click)="openVideo(project)"
+                  [attr.aria-label]="'projects.watchVideo' | translate"
+                  [attr.title]="'projects.watchVideo' | translate"
+                >
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              }
+            </div>
+
+            @if (!project.image) {
+              <div class="project-preview-icon">
+                <i [class]="project.icon"></i>
+              </div>
+            }
+          </div>
+
+          <div class="project-body">
+            <h3 class="project-title">{{ project.title | translate }}</h3>
+            <p class="project-desc">{{ project.shortDesc | translate }}</p>
+
+            @if (project.capabilities; as caps) {
+              @if (caps.length) {
+                <div class="project-highlights">
+                  @if (caps.includes('i18n')) {
+                    <span class="cap-badge cap-i18n">
+                      <i class="fa-solid fa-language"></i>
+                      <span>{{ 'projects.capI18n' | translate }}</span>
+                    </span>
+                  }
+                  @if (caps.includes('darkMode')) {
+                    <span class="cap-badge cap-dark">
+                      <i class="fa-solid fa-circle-half-stroke"></i>
+                      <span>{{ 'projects.capDark' | translate }}</span>
+                    </span>
+                  }
+                </div>
+              }
+            }
+
+            <div class="project-tech">
+              @for (tech of project.tech; track tech) {
+                <span class="tag-chip">{{ tech }}</span>
+              }
+            </div>
+
+            <div class="project-footer">
+              <button
+                type="button"
+                class="project-details-btn"
+                (click)="openDetails(project)"
+              >
+                <span>{{ 'projects.viewDetails' | translate }}</span>
+                <i class="fa-solid fa-arrow-left rtl-flip"></i>
+              </button>
+
+              <div class="project-links">
+                @if (project.videos; as videos) {
+                  @if (videos.length) {
+                    <button
+                      type="button"
+                      class="project-video-btn"
+                      (click)="openVideo(project)"
+                    >
+                      <i class="fa-solid fa-play"></i>
+                      <span>{{
+                        (videos.length > 1
+                          ? 'projects.watchVideos'
+                          : 'projects.watchVideo'
+                        ) | translate
+                      }}</span>
+                    </button>
+                  }
+                }
+                @if (project.liveUrl) {
+                  <a
+                    [href]="project.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="icon-link"
+                    [attr.aria-label]="'projects.liveDemo' | translate"
+                    [attr.title]="'projects.liveDemo' | translate"
+                  >
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                }
+                @if (project.repoUrl) {
+                  <a
+                    [href]="project.repoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="icon-link"
+                    [attr.aria-label]="'projects.sourceCode' | translate"
+                    [attr.title]="'projects.sourceCode' | translate"
+                  >
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+<section class="journey section" id="journey">
+  <div class="container">
+    <div class="section-header" appReveal>
+      <span class="section-tag">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>{{ 'journey.tag' | translate }}</span>
+      </span>
+      <h2 class="section-title">{{ 'journey.title' | translate }}</h2>
+      <p class="section-subtitle">{{ 'journey.subtitle' | translate }}</p>
+    </div>
+
+    <div class="timeline">
+      @for (item of timeline; track item.period; let idx = $index) {
+        <article class="timeline-item" appReveal [revealDelay]="idx * 90">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-meta">
+            <span class="timeline-period">{{ item.period }}</span>
+            <span class="timeline-phase">{{ item.phase | translate }}</span>
+          </div>
+          <h3 class="timeline-title">{{ item.title | translate }}</h3>
+          <p class="timeline-desc">{{ item.desc | translate }}</p>
+          <div class="timeline-tags">
+            @for (tag of item.tags; track tag) {
+              <span class="tag-chip">{{ tag }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="edu-grid" appReveal>
+      @for (edu of education; track edu.period) {
+        <article class="edu-card">
+          @if (edu.image) {
+            <button
+              type="button"
+              class="edu-media"
+              (click)="openPhoto(edu)"
+              [attr.aria-label]="edu.title | translate"
+            >
+              <img [src]="edu.image" [alt]="edu.title | translate" loading="lazy" />
+              <span class="edu-zoom-badge" aria-hidden="true">
+                <i class="fa-solid fa-expand"></i>
+              </span>
+            </button>
+          }
+          <div class="edu-head">
+            <div class="edu-icon"><i [class]="edu.icon"></i></div>
+            <div>
+              <span class="edu-period">{{ edu.period }}</span>
+              <h3 class="edu-title">{{ edu.title | translate }}</h3>
+              <p class="edu-place">{{ edu.place | translate }}</p>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
