@@ -9,7 +9,7 @@ import { TRANSLATIONS } from '../data/translations.data';
 })
 export class I18nService {
   private readonly storageKey = 'portfolio_lang';
-  readonly lang = signal<Language>('ar');
+  readonly lang = signal<Language>('en');
   readonly dir = computed<'rtl' | 'ltr'>(() =>
     this.lang() === 'ar' ? 'rtl' : 'ltr'
   );
@@ -19,7 +19,7 @@ export class I18nService {
     private readonly titleService: Title
   ) {
     const initial = this.resolveInitialLanguage();
-    this.setLanguage(initial);
+    this.setLanguage(initial, false);
   }
 
   private resolveInitialLanguage(): Language {
@@ -28,7 +28,7 @@ export class I18nService {
       return saved;
     }
     const attr = this.document.documentElement.getAttribute('lang');
-    return attr === 'en' ? 'en' : 'ar';
+    return attr === 'ar' ? 'ar' : 'en';
   }
 
   toggleLanguage(): Language {
@@ -37,14 +37,16 @@ export class I18nService {
     return next;
   }
 
-  setLanguage(lang: Language): void {
+  setLanguage(lang: Language, persist = true): void {
     this.lang.set(lang);
     this.document.documentElement.setAttribute('lang', lang);
     this.document.documentElement.setAttribute(
       'dir',
       lang === 'ar' ? 'rtl' : 'ltr'
     );
-    localStorage.setItem(this.storageKey, lang);
+    if (persist) {
+      localStorage.setItem(this.storageKey, lang);
+    }
     this.titleService.setTitle(this.t('pageTitle'));
   }
 

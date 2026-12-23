@@ -235,11 +235,18 @@
 
 .code-body {
   font-family: var(--font-mono);
-  font-size: clamp(0.74rem, 1.5vw, 0.85rem);
+  font-size: clamp(0.7rem, 1.3vw, 0.82rem);
   line-height: 1.7;
-  overflow-x: auto;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  scrollbar-width: none;
   padding: 0.6rem 0.25rem 1.2rem;
   text-align: left;
+}
+
+.code-body::-webkit-scrollbar {
+  display: none;
 }
 
 .tk-kw {
