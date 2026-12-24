@@ -23,6 +23,7 @@ export class VideoModalComponent implements OnDestroy {
   @ViewChild('videoPlayer') videoPlayerRef?: ElementRef<HTMLVideoElement>;
 
   readonly isLoading = signal<boolean>(false);
+  readonly iframeRenderKey = signal<number>(0);
 
   private readonly activeVideo = computed(() => {
     const project = this.modal.videoProject();
@@ -39,6 +40,8 @@ export class VideoModalComponent implements OnDestroy {
     return video ? this.getGoogleDriveEmbedUrl(video.src) : null;
   });
 
+  readonly activeVideoUrl = computed(() => this.activeVideo()?.src ?? null);
+
   readonly directVideoSrc = computed(() => {
     const video = this.activeVideo();
     if (!video || this.driveEmbedUrl()) return null;
@@ -47,11 +50,16 @@ export class VideoModalComponent implements OnDestroy {
 
   private loaderTimer: ReturnType<typeof setTimeout> | null = null;
   private settleTimer: ReturnType<typeof setTimeout> | null = null;
+  private resizeTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastWindowWidth =
+    typeof window !== 'undefined' ? window.innerWidth : 0;
 
   constructor(public readonly modal: ModalService) {
     effect(() => {
       const embed = this.driveEmbedUrl();
       const direct = this.directVideoSrc();
+      // Track iframeRenderKey so remounting on resize resets loader properly
+      this.iframeRenderKey();
 
       if (!embed && !direct) {
         this.setLoading(false);
@@ -83,6 +91,25 @@ export class VideoModalComponent implements OnDestroy {
     if (this.modal.isVideoOpen()) {
       this.close();
     }
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (typeof window === 'undefined') return;
+    if (!this.modal.isVideoOpen() || !this.driveEmbedUrl()) return;
+
+    const currentWidth = window.innerWidth;
+    if (Math.abs(currentWidth - this.lastWindowWidth) < 20) return;
+
+    this.lastWindowWidth = currentWidth;
+    if (this.resizeTimer) {
+      clearTimeout(this.resizeTimer);
+    }
+
+    // Remount Google Drive iframe so its internal player recalculates dimensions
+    this.resizeTimer = setTimeout(() => {
+      this.iframeRenderKey.update((k) => k + 1);
+    }, 250);
   }
 
   onOverlayClick(event: MouseEvent): void {
@@ -140,6 +167,10 @@ export class VideoModalComponent implements OnDestroy {
     if (this.settleTimer) {
       clearTimeout(this.settleTimer);
       this.settleTimer = null;
+    }
+    if (this.resizeTimer) {
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = null;
     }
   }
 
